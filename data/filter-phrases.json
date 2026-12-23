@@ -1,0 +1,131 @@
+[
+	{
+		"text": "close races where a newcomer won",
+		"want": {
+			"winner": "new",
+			"result": "close"
+		}
+	},
+	{
+		"text": "show me the nail-biters",
+		"want": {
+			"result": "razor"
+		}
+	},
+	{
+		"text": "incumbents in deep red districts",
+		"want": {
+			"winner": "sitting",
+			"past": "deep"
+		}
+	},
+	{
+		"text": "seats in the midwest that were redrawn",
+		"want": {
+			"region": "midwest",
+			"lines": "redrawn"
+		}
+	},
+	{
+		"text": "biggest swings in the south",
+		"want": {
+			"region": "south",
+			"move": "20|30"
+		}
+	},
+	{
+		"text": "which ones flipped?",
+		"want": {
+			"winner": "new"
+		}
+	},
+	{
+		"text": "democrats who held on in trump country",
+		"want": {
+			"winner": "sitting",
+			"past": "deep|unset"
+		}
+	},
+	{
+		"text": "landslides",
+		"want": {
+			"result": "clear"
+		}
+	},
+	{
+		"text": "places trump barely won",
+		"want": {
+			"past": "slim"
+		}
+	},
+	{
+		"text": "new maps",
+		"want": {
+			"lines": "redrawn"
+		}
+	},
+	{
+		"text": "western districts that shifted more than 20 points",
+		"want": {
+			"region": "west",
+			"move": "20"
+		}
+	},
+	{
+		"text": "rust belt",
+		"want": {
+			"region": "midwest"
+		}
+	},
+	{
+		"text": "districts whose boundaries didn't change",
+		"want": {
+			"lines": "same"
+		}
+	},
+	{
+		"text": "easy wins by first-time members out west",
+		"want": {
+			"winner": "new",
+			"result": "clear",
+			"region": "west"
+		}
+	},
+	{
+		"text": "tight wins in the northeast",
+		"want": {
+			"result": "close",
+			"region": "northeast"
+		}
+	},
+	{
+		"text": "everything",
+		"want": {}
+	},
+	{
+		"text": "incumbents only",
+		"want": {
+			"winner": "sitting"
+		}
+	},
+	{
+		"text": "solid republican areas that swung hard",
+		"want": {
+			"past": "deep",
+			"move": "20|30"
+		}
+	},
+	{
+		"text": "did gerrymandering matter",
+		"want": {
+			"lines": "redrawn"
+		}
+	},
+	{
+		"text": "swing districts with a comfortable democratic win",
+		"want": {
+			"past": "slim",
+			"result": "clear"
+		}
+	}
+]

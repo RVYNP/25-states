@@ -1,0 +1,8 @@
+/// The sticker table on /stickers: layouts, collisions and throwing, as a freestanding WebAssembly module.
+Package {
+    name: "stickers"
+    entry: "stickers.wasm.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["stk_*"] }
+}

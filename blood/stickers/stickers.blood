@@ -1,0 +1,540 @@
+/// Die-cut stickers on a table. The page owns every buffer and draws; this module decides where things go; `wasm.blood` exports it.
+///
+/// Units are the sheet's own: one district is 11,700 square units at scale 1. Y points down.
+/// Corners are measured from the sticker's centre. An outline is one or more convex parts, which wind so that their
+/// shoelace area is positive and may overlap a little.
+namespace stickers;
+
+/// `held` when nothing is held.
+pub const NONE: u32 = 0xffff_ffff
+
+@repr(C) @derive(Copy)
+pub struct Vec2 {
+    pub x: f64
+    pub y: f64
+}
+
+/// One sticker. `size` is the layout's scale, `share` the part of its districts still counted, as a length.
+@repr(C) @derive(Copy)
+pub struct Body {
+    pub x: f64
+    pub y: f64
+    pub angle: f64
+    pub scale: f64
+    pub vx: f64
+    pub vy: f64
+    pub spin: f64
+    pub home_x: f64
+    pub home_y: f64
+    pub home_angle: f64
+    pub size: f64
+    pub share: f64
+    pub area: f64
+    pub radius: f64
+    pub gyration: f64
+    pub first: u32
+    pub count: u32
+    pub part: u32
+    pub parts: u32
+}
+
+/// A convex part: a run of up to 64 corners. Bit `i` of `rim` is set when the edge after corner `i` is on the
+/// sticker's real border, and clear on a seam between two parts.
+@repr(C) @derive(Copy)
+pub struct Part {
+    pub first: u32
+    pub count: u32
+    pub rim: u64
+}
+
+/// Every edge of a part.
+pub const ALL: u64 = std.u64.MAX
+
+/// The best separating axis of a pair. `gap` is negative when they overlap.
+@derive(Copy)
+pub struct Axis {
+    pub gap: f64
+    pub nx: f64
+    pub ny: f64
+    pub x: f64
+    pub y: f64
+}
+
+@derive(Copy)
+pub struct Extent {
+    pub x0: f64
+    pub x1: f64
+    pub y0: f64
+    pub y1: f64
+}
+
+/// Every corner of a sticker, part after part.
+pub fn outline(b: Body, pts: [Vec2]) -> [Vec2] {
+    pts[b.first.to_u64()..(b.first + b.count).to_u64()]
+}
+
+/// The corners of one part.
+pub fn ring(p: Part, pts: [Vec2]) -> [Vec2] {
+    pts[p.first.to_u64()..(p.first + p.count).to_u64()]
+}
+
+/// Write one sticker's outline into `world` at the given pose.
+pub fn project(b: Body, pts: [Vec2], mut world: [Vec2], x: f64, y: f64, angle: f64, scale: f64) {
+    let (sin, cos) = std.f64.sin_cos(angle)
+    for i in b.first.to_u64()..(b.first + b.count).to_u64() {
+        let px = pts[i].x * scale
+        let py = pts[i].y * scale
+        world[i] = Vec2 { x: x + px * cos - py * sin, y: y + px * sin + py * cos }
+    }
+}
+
+pub fn shift(b: Body, mut world: [Vec2], dx: f64, dy: f64) {
+    for i in b.first.to_u64()..(b.first + b.count).to_u64() {
+        world[i].x += dx
+        world[i].y += dy
+    }
+}
+
+pub fn extent(ring: [Vec2]) -> Extent {
+    let e = Extent { x0: ring[0].x, x1: ring[0].x, y0: ring[0].y, y1: ring[0].y }
+    for p in ring {
+        e.x0 = std.f64.min(e.x0, p.x)
+        e.x1 = std.f64.max(e.x1, p.x)
+        e.y0 = std.f64.min(e.y0, p.y)
+        e.y1 = std.f64.max(e.y1, p.y)
+    }
+    e
+}
+
+/// How far apart two extents are, along the axis that separates them best. Negative when they overlap.
+fn clearance(a: Extent, b: Extent) -> f64 {
+    std.f64.max(std.f64.max(b.x0 - a.x1, a.x0 - b.x1), std.f64.max(b.y0 - a.y1, a.y0 - b.y1))
+}
+
+/// Whether the edge of a part that faces a direction most squarely is in `edges`.
+fn faces(a: [Vec2], edges: u64, x: f64, y: f64) -> bool {
+    if edges == ALL { return true }
+    let best = std.f64.NEG_INFINITY
+    let facing: u64 = 0
+    for i in 0..a.len() {
+        let p = a[i]
+        let q = a[(i + 1) % a.len()]
+        let square = ((q.y - p.y) * x + (p.x - q.x) * y) / std.f64.hypot(q.x - p.x, q.y - p.y)
+        if square > best {
+            best = square
+            facing = i
+        }
+    }
+    (edges >> facing) & 1 == 1
+}
+
+/// The edge of `a` that `b` is farthest beyond, and the middle of the part of it that `b` faces. Only edges in
+/// `a_edges` count, and only where they meet an edge in `b_edges`. With none, `gap` is minus infinity.
+pub fn face_axis(a: [Vec2], b: [Vec2], a_edges: u64, b_edges: u64) -> Axis {
+    let best = Axis { gap: std.f64.NEG_INFINITY, nx: 0.0, ny: 0.0, x: 0.0, y: 0.0 }
+    let edge: u64 = 0
+    for i in 0..a.len() {
+        if (a_edges >> i) & 1 == 0 { continue }
+        let p = a[i]
+        let q = a[(i + 1) % a.len()]
+        let len = std.f64.hypot(q.x - p.x, q.y - p.y)
+        let nx = (q.y - p.y) / len
+        let ny = (p.x - q.x) / len
+        let near = std.f64.INFINITY
+        for v in b { near = std.f64.min(near, (v.x - p.x) * nx + (v.y - p.y) * ny) }
+        if near > best.gap && faces(b, b_edges, -nx, -ny) {
+            best.gap = near
+            best.nx = nx
+            best.ny = ny
+            edge = i
+        }
+    }
+    if best.gap == std.f64.NEG_INFINITY { return best }
+    let p = a[edge]
+    let q = a[(edge + 1) % a.len()]
+    let len = std.f64.hypot(q.x - p.x, q.y - p.y)
+    let lo = std.f64.INFINITY
+    let hi = std.f64.NEG_INFINITY
+    for v in b {
+        if (v.x - p.x) * best.nx + (v.y - p.y) * best.ny < best.gap + 1.0 {
+            let along = std.f64.clamp((v.y - p.y) * best.nx - (v.x - p.x) * best.ny, 0.0, len)
+            lo = std.f64.min(lo, along)
+            hi = std.f64.max(hi, along)
+        }
+    }
+    let mid = (lo + hi) / 2.0
+    best.x = p.x - best.ny * mid
+    best.y = p.y + best.nx * mid
+    best
+}
+
+/// The axis that separates two convex parts best, out of the given edges of each, pointing from `a` to `b`.
+pub fn between_parts(a: [Vec2], b: [Vec2], a_edges: u64, b_edges: u64) -> Axis {
+    let ab = face_axis(a, b, a_edges, b_edges)
+    if ab.gap > 0.0 { return ab }
+    let ba = face_axis(b, a, b_edges, a_edges)
+    if ba.gap > ab.gap { Axis { nx: -ba.nx, ny: -ba.ny, ..ba } } else { ab }
+}
+
+/// The same for two stickers: the axis of their closest, or most overlapping, parts. Overlapping stickers leave each
+/// other through their real borders. Through a seam, one part would push the other sticker into the next.
+/// Parts whose extents are more than `reach` apart are passed over. If that is all of them, `gap` is infinity.
+pub fn between(a: Body, b: Body, parts: [Part], world: [Vec2], reach: f64) -> Axis {
+    let first = parts[a.part.to_u64()]
+    let second = parts[b.part.to_u64()]
+    let best = Axis { gap: std.f64.INFINITY, nx: 0.0, ny: 0.0, x: 0.0, y: 0.0 }
+    for i in a.part.to_u64()..(a.part + a.parts).to_u64() {
+        let p = parts[i]
+        let around = extent(ring(p, world))
+        for j in b.part.to_u64()..(b.part + b.parts).to_u64() {
+            let q = parts[j]
+            if clearance(around, extent(ring(q, world))) > reach { continue }
+            let axis = between_parts(ring(p, world), ring(q, world), ALL, ALL)
+            if axis.gap < best.gap {
+                best = axis
+                first = p
+                second = q
+            }
+        }
+    }
+    if best.gap >= 0.0 { return best }
+    let out = between_parts(ring(first, world), ring(second, world), first.rim, second.rim)
+    if out.gap == std.f64.NEG_INFINITY { best } else { out }
+}
+
+/// How far a ring has to move to be inside the table, `margin` from its edges.
+pub fn inward(e: Extent, w: f64, h: f64, margin: f64) -> Vec2 {
+    Vec2 {
+        x: if e.x0 < margin { margin - e.x0 } else if e.x1 > w - margin { w - margin - e.x1 } else { 0.0 }
+        y: if e.y0 < margin { margin - e.y0 } else if e.y1 > h - margin { h - margin - e.y1 } else { 0.0 }
+    }
+}
+
+/// Fill in the area, radius and squared radius of gyration of every outline.
+pub fn prepare(mut bodies: [Body], pts: [Vec2], parts: [Part]) {
+    for b in mut bodies {
+        let area: f64 = 0.0
+        let second: f64 = 0.0
+        let radius: f64 = 0.0
+        for n in b.part.to_u64()..(b.part + b.parts).to_u64() {
+            let corners = ring(parts[n], pts)
+            for k in 0..corners.len() {
+                let p = corners[k]
+                let q = corners[(k + 1) % corners.len()]
+                let cross = p.x * q.y - q.x * p.y
+                area += cross / 2.0
+                second += cross * (p.x * p.x + p.x * q.x + q.x * q.x + p.y * p.y + p.y * q.y + q.y * q.y) / 12.0
+                radius = std.f64.max(radius, std.f64.hypot(p.x, p.y))
+            }
+        }
+        b.area = area
+        b.radius = radius
+        b.gyration = second / area
+    }
+}
+
+/// The outline's extent at its home angle and scale 1.
+fn home_extent(b: Body, pts: [Vec2]) -> Extent {
+    let (sin, cos) = std.f64.sin_cos(b.home_angle)
+    let e = Extent { x0: 0.0, x1: 0.0, y0: 0.0, y1: 0.0 }
+    for p in outline(b, pts) {
+        let x = p.x * cos - p.y * sin
+        let y = p.x * sin + p.y * cos
+        e.x0 = std.f64.min(e.x0, x)
+        e.x1 = std.f64.max(e.x1, x)
+        e.y0 = std.f64.min(e.y0, y)
+        e.y1 = std.f64.max(e.y1, y)
+    }
+    e
+}
+
+/// Set the stickers in rows, in `order`, and return the height they need. Spare height goes between the rows.
+fn rows(mut bodies: [Body], pts: [Vec2], order: [u32], w: f64, h: f64, gap: f64, scale: f64) -> f64 {
+    let need = gap
+    let count: f64 = 1.0
+    for pass: u64 in 0..2 {
+        let air = if pass == 1 { std.f64.max(0.0, h - need) / count } else { 0.0 }
+        let top = gap + air / 2.0
+        let at: u64 = 0
+        count = 0.0
+        while at < order.len() {
+            let end = at
+            let wide: f64 = 0.0
+            let tall: f64 = 0.0
+            while end < order.len() {
+                let b = bodies[order[end].to_u64()]
+                let e = home_extent(b, pts)
+                let next = wide + (e.x1 - e.x0) * scale * b.share
+                if end > at && next + gap * (end - at + 2).to_f64() > w { break }
+                wide = next
+                tall = std.f64.max(tall, (e.y1 - e.y0) * scale * b.share)
+                end += 1
+            }
+            let space = (w - wide) / (end - at + 1).to_f64()
+            let x = space
+            for k in at..end {
+                let i = order[k].to_u64()
+                let e = home_extent(bodies[i], pts)
+                let drawn = scale * bodies[i].share
+                bodies[i].home_x = x - e.x0 * drawn
+                bodies[i].home_y = top + tall / 2.0 - (e.y0 + e.y1) / 2.0 * drawn
+                bodies[i].size = scale
+                x += (e.x1 - e.x0) * drawn + space
+            }
+            top += tall + gap + air
+            count += 1.0
+            at = end
+        }
+        if pass == 0 { need = top }
+    }
+    need
+}
+
+/// Rows in `order`, at the largest scale up to `most` that fits. With `h` 0 the table is as long as it needs to be.
+/// Returns the table's height.
+pub fn lay_rows(mut bodies: [Body], pts: [Vec2], order: [u32], w: f64, h: f64, gap: f64, most: f64) -> f64 {
+    let full = rows(mut bodies, pts, order, w, h, gap, most)
+    if h == 0.0 { return full }
+    if full <= h { return h }
+    let lo: f64 = 0.05
+    let hi = most
+    for _ in 0..24 {
+        let mid = (lo + hi) / 2.0
+        if rows(mut bodies, pts, order, w, h, gap, mid) <= h { lo = mid } else { hi = mid }
+    }
+    let _ = rows(mut bodies, pts, order, w, h, gap, lo)
+    h
+}
+
+/// Put every sticker as near its goal as it can get without touching another, all at one scale.
+/// Returns that scale.
+pub fn lay_near(mut bodies: [Body], pts: [Vec2], parts: [Part], goals: [Vec2], mut world: [Vec2], w: f64, h: f64, gap: f64, fill: f64) -> f64 {
+    let total: f64 = 0.0
+    for b in bodies { total += b.area }
+    let scale = std.f64.min(1.0, std.f64.sqrt(fill * w * h / total))
+    let steps: u64 = 500
+    for _ in 0..30 {
+        for i in 0..bodies.len() {
+            bodies[i].home_x = goals[i].x
+            bodies[i].home_y = goals[i].y
+            bodies[i].size = scale
+        }
+        let clear = false
+        for n in 0..steps {
+            // Grow in place, so neighbours are pushed aside and not past each other. Then only push apart.
+            let grown = scale * std.f64.min(1.0, 0.1 + n.to_f64() / 250.0)
+            let pull = std.f64.max(0.0, 0.08 * (1.0 - n.to_f64() / 350.0))
+            for i in 0..bodies.len() {
+                bodies[i].home_x += (goals[i].x - bodies[i].home_x) * pull
+                bodies[i].home_y += (goals[i].y - bodies[i].home_y) * pull
+                let b = bodies[i]
+                project(b, pts, mut world, b.home_x, b.home_y, b.home_angle, grown)
+                let back = inward(extent(outline(b, world)), w, h, gap)
+                bodies[i].home_x += back.x
+                bodies[i].home_y += back.y
+                shift(b, mut world, back.x, back.y)
+            }
+            clear = true
+            for i in 0..bodies.len() {
+                for j in i + 1..bodies.len() {
+                    let a = bodies[i]
+                    let b = bodies[j]
+                    let reach = (a.radius + b.radius) * grown + gap
+                    if std.f64.hypot(b.home_x - a.home_x, b.home_y - a.home_y) > reach { continue }
+                    let axis = between(a, b, parts, world, std.f64.INFINITY)
+                    let push = gap - axis.gap
+                    if push <= 0.0 { continue }
+                    if push > 0.5 { clear = false }
+                    let to_a = -push * b.area / (a.area + b.area)
+                    let to_b = push + to_a
+                    bodies[i].home_x += axis.nx * to_a
+                    bodies[i].home_y += axis.ny * to_a
+                    bodies[j].home_x += axis.nx * to_b
+                    bodies[j].home_y += axis.ny * to_b
+                    shift(a, mut world, axis.nx * to_a, axis.ny * to_a)
+                    shift(b, mut world, axis.nx * to_b, axis.ny * to_b)
+                }
+            }
+            if clear && pull == 0.0 { break }
+        }
+        if clear { return scale }
+        scale *= 0.96
+    }
+    scale
+}
+
+/// Move every sticker toward its home. They pass over each other. Returns 1 until all have arrived.
+pub fn step_home(mut bodies: [Body], dt: f64) -> u32 {
+    let moving: u32 = 0
+    for i in 0..bodies.len() {
+        let b = bodies[i]
+        let k = 70.0 + ((i * 7) % 11).to_f64() * 9.0
+        let c = 1.7 * std.f64.sqrt(k)
+        b.vx += ((b.home_x - b.x) * k - b.vx * c) * dt
+        b.vy += ((b.home_y - b.y) * k - b.vy * c) * dt
+        b.spin += ((b.home_angle - b.angle) * k - b.spin * c) * dt
+        b.x += b.vx * dt
+        b.y += b.vy * dt
+        b.angle += b.spin * dt
+        let sized = resize(mut b, dt)
+        let far = std.f64.hypot(b.home_x - b.x, b.home_y - b.y) + std.f64.abs(b.home_angle - b.angle) * b.radius
+        let fast = std.f64.hypot(b.vx, b.vy) + std.f64.abs(b.spin) * b.radius
+        if far < 0.1 && fast < 1.0 {
+            b.x = b.home_x
+            b.y = b.home_y
+            b.angle = b.home_angle
+            b.vx = 0.0
+            b.vy = 0.0
+            b.spin = 0.0
+            if !sized { moving = 1 }
+        } else {
+            moving = 1
+        }
+        bodies[i] = b
+    }
+    moving
+}
+
+/// Ease the scale to where it belongs. True once it is there.
+fn resize(mut b: Body, dt: f64) -> bool {
+    let want = b.size * b.share
+    b.scale += (want - b.scale) * (1.0 - std.f64.exp(-9.0 * dt))
+    if std.f64.abs(want - b.scale) < 0.001 {
+        b.scale = want
+        return true
+    }
+    false
+}
+
+/// Where the pointer has hold of a sticker: a point on it at scale 1, and the pointer on the table.
+@derive(Copy)
+pub struct Grip {
+    pub held: u32
+    pub at: Vec2
+    pub to: Vec2
+}
+
+/// One step of loose stickers: friction, collisions, walls and the pointer. Returns 1 while anything moves.
+pub fn step_loose(mut bodies: [Body], pts: [Vec2], parts: [Part], mut world: [Vec2], w: f64, h: f64, dt: f64, held: u32, at_x: f64, at_y: f64, to_x: f64, to_y: f64) -> u32 {
+    let grip = Grip { held, at: Vec2 { x: at_x, y: at_y }, to: Vec2 { x: to_x, y: to_y } }
+    let moving: u32 = if held == NONE { 0 } else { 1 }
+    for i in 0..bodies.len() {
+        let b = bodies[i]
+        if !resize(mut b, dt) { moving = 1 }
+        if i == held.to_u64() { follow(mut b, grip, dt) } else { coast(mut b, dt) }
+        b.x += b.vx * dt
+        b.y += b.vy * dt
+        b.angle += b.spin * dt
+        bodies[i] = b
+        project(b, pts, mut world, b.x, b.y, b.angle, b.scale)
+    }
+    for round: u64 in 0..4 {
+        for i in 0..bodies.len() {
+            for j in i + 1..bodies.len() {
+                if collide(mut bodies, parts, mut world, i, j, held, round == 0) > 0.6 { moving = 1 }
+            }
+        }
+        for b in mut bodies { fence(mut b, mut world, w, h) }
+    }
+    for b in bodies {
+        if std.f64.hypot(b.vx, b.vy) + std.f64.abs(b.spin) * b.radius > 3.0 { moving = 1 }
+    }
+    moving
+}
+
+/// A held sticker follows the pointer and swings so that its weight trails behind.
+fn follow(mut b: Body, grip: Grip, dt: f64) {
+    let (sin, cos) = std.f64.sin_cos(b.angle)
+    let rx = (grip.at.x * cos - grip.at.y * sin) * b.scale
+    let ry = (grip.at.x * sin + grip.at.y * cos) * b.scale
+    b.vx = (grip.to.x - rx - b.x) * 28.0
+    b.vy = (grip.to.y - ry - b.y) * 28.0
+    let speed = std.f64.hypot(b.vx, b.vy)
+    // No faster than a small sticker can be pushed ahead of it.
+    if speed > 3000.0 {
+        b.vx *= 3000.0 / speed
+        b.vy *= 3000.0 / speed
+    }
+    let swing = 0.3 * (rx * b.vy - ry * b.vx) / (rx * rx + ry * ry + b.gyration * b.scale * b.scale + 1.0)
+    let upright = (b.home_angle - b.angle) * 3.0
+    b.spin += (swing + upright - b.spin) * (1.0 - std.f64.exp(-14.0 * dt))
+}
+
+/// Friction. While a sticker slides it also turns back toward its printed angle, so the names stay readable.
+fn coast(mut b: Body, dt: f64) {
+    let drag = std.f64.exp(-2.6 * dt)
+    b.vx *= drag
+    b.vy *= drag
+    if std.f64.hypot(b.vx, b.vy) > 20.0 { b.spin += (b.home_angle - b.angle) * 7.0 * dt }
+    b.spin *= drag
+    // Below a crawl it sticks, so a sticker leaning on another comes to rest.
+    if std.f64.hypot(b.vx, b.vy) + std.f64.abs(b.spin) * b.radius < 5.0 {
+        b.vx = 0.0
+        b.vy = 0.0
+        b.spin = 0.0
+    }
+}
+
+/// Push an overlapping pair apart, and on `bounce` trade momentum. Returns how deep they were.
+fn collide(mut bodies: [Body], parts: [Part], mut world: [Vec2], i: u64, j: u64, held: u32, bounce: bool) -> f64 {
+    let a = bodies[i]
+    let b = bodies[j]
+    if a.scale < 0.02 || b.scale < 0.02 { return 0.0 }
+    let reach = a.radius * a.scale + b.radius * b.scale
+    if std.f64.hypot(b.x - a.x, b.y - a.y) > reach { return 0.0 }
+    // Most pairs whose circles meet are still clear of each other, and this is a quick way to tell.
+    if clearance(extent(outline(a, world)), extent(outline(b, world))) > 0.0 { return 0.0 }
+    let axis = between(a, b, parts, world, 0.0)
+    if axis.gap >= 0.0 { return 0.0 }
+    let ma = if i == held.to_u64() { 0.0 } else { 1.0 / (a.area * a.scale * a.scale) }
+    let mb = if j == held.to_u64() { 0.0 } else { 1.0 / (b.area * b.scale * b.scale) }
+    if bounce {
+        let ia = ma / (a.gyration * a.scale * a.scale)
+        let ib = mb / (b.gyration * b.scale * b.scale)
+        let ax = axis.x - a.x
+        let ay = axis.y - a.y
+        let bx = axis.x - b.x
+        let by = axis.y - b.y
+        let closing = (b.vx - b.spin * by - a.vx + a.spin * ay) * axis.nx + (b.vy + b.spin * bx - a.vy - a.spin * ax) * axis.ny
+        if closing < 0.0 {
+            let la = ax * axis.ny - ay * axis.nx
+            let lb = bx * axis.ny - by * axis.nx
+            let bounciness = if closing < -60.0 { 0.35 } else { 0.0 }
+            let impulse = -(1.0 + bounciness) * closing / (ma + mb + la * la * ia + lb * lb * ib)
+            a.vx -= impulse * ma * axis.nx
+            a.vy -= impulse * ma * axis.ny
+            a.spin -= impulse * ia * la
+            b.vx += impulse * mb * axis.nx
+            b.vy += impulse * mb * axis.ny
+            b.spin += impulse * ib * lb
+        }
+    }
+    // Wedged in a hollow, the walls' pushes cancel out. Then the only sure way out is straight away from the other.
+    let apart = std.f64.hypot(b.x - a.x, b.y - a.y)
+    if axis.gap < -4.0 && apart > 1.0 {
+        axis.nx = (b.x - a.x) / apart
+        axis.ny = (b.y - a.y) / apart
+    }
+    let push = 0.6 * std.f64.max(0.0, -axis.gap - 0.2) / (ma + mb)
+    a.x -= axis.nx * push * ma
+    a.y -= axis.ny * push * ma
+    b.x += axis.nx * push * mb
+    b.y += axis.ny * push * mb
+    shift(a, mut world, -axis.nx * push * ma, -axis.ny * push * ma)
+    shift(b, mut world, axis.nx * push * mb, axis.ny * push * mb)
+    bodies[i] = a
+    bodies[j] = b
+    -axis.gap
+}
+
+/// Keep a sticker on the table.
+fn fence(mut b: Body, mut world: [Vec2], w: f64, h: f64) {
+    let back = inward(extent(outline(b, world)), w, h, 0.0)
+    if back.x == 0.0 && back.y == 0.0 { return }
+    b.x += back.x
+    b.y += back.y
+    if back.x * b.vx < 0.0 { b.vx *= -0.35 }
+    if back.y * b.vy < 0.0 { b.vy *= -0.35 }
+    b.spin *= 0.9
+    shift(b, mut world, back.x, back.y)
+}

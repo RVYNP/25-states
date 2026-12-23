@@ -1,0 +1,21 @@
+node_modules
+/build
+/.svelte-kit
+.wrangler
+.vercel
+.netlify
+
+# Blood compiler store
+.blood
+
+# Full-size photos. data/portraits/sources.csv says where each one comes from
+/data/portraits/*.jpg
+/data/portraits/*.jpeg
+/data/portraits/*.png
+/data/portraits/originals
+
+.DS_Store
+.env
+.env.*
+!.env.example
+vite.config.ts.timestamp-*

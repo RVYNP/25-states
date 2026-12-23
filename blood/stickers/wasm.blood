@@ -1,0 +1,38 @@
+/// The WebAssembly face of `stickers`. A slice crosses as a pointer and a length.
+namespace stickers.wasm;
+
+@export("stk_prepare")
+pub fn prepare(mut bodies: [stickers.Body], pts: [stickers.Vec2], parts: [stickers.Part]) { stickers.prepare(mut bodies, pts, parts) }
+
+@export("stk_rows")
+pub fn rows(mut bodies: [stickers.Body], pts: [stickers.Vec2], order: [u32], w: f64, h: f64, gap: f64, most: f64) -> f64 {
+    stickers.lay_rows(mut bodies, pts, order, w, h, gap, most)
+}
+
+@export("stk_near")
+pub fn near(mut bodies: [stickers.Body], pts: [stickers.Vec2], parts: [stickers.Part], goals: [stickers.Vec2], mut world: [stickers.Vec2], w: f64, h: f64, gap: f64, fill: f64) -> f64 {
+    stickers.lay_near(mut bodies, pts, parts, goals, mut world, w, h, gap, fill)
+}
+
+@export("stk_home")
+pub fn home(mut bodies: [stickers.Body], dt: f64) -> u32 { stickers.step_home(mut bodies, dt) }
+
+@export("stk_loose")
+pub fn loose(mut bodies: [stickers.Body], pts: [stickers.Vec2], parts: [stickers.Part], mut world: [stickers.Vec2], w: f64, h: f64, dt: f64, held: u32, at_x: f64, at_y: f64, to_x: f64, to_y: f64) -> u32 {
+    stickers.step_loose(mut bodies, pts, parts, mut world, w, h, dt, held, at_x, at_y, to_x, to_y)
+}
+
+/// The module only keeps what its entry reaches.
+@export("stk_root")
+pub fn root() -> u32 {
+    let bodies: [stickers.Body; 0] = []
+    let pts: [stickers.Vec2; 0] = []
+    let world: [stickers.Vec2; 0] = []
+    let order: [u32; 0] = []
+    let parts: [stickers.Part; 0] = []
+    prepare(mut bodies, pts, parts)
+    let _ = rows(mut bodies, pts, order, 1.0, 1.0, 0.0, 1.0)
+    let _ = near(mut bodies, pts, parts, pts, mut world, 1.0, 1.0, 0.0, 0.5)
+    let _ = home(mut bodies, 0.0)
+    loose(mut bodies, pts, parts, mut world, 1.0, 1.0, 0.0, stickers.NONE, 0.0, 0.0, 0.0, 0.0)
+}

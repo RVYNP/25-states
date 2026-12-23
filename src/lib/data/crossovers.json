@@ -1,0 +1,1931 @@
+[
+	{
+		"id": "AL-02",
+		"state": "AL",
+		"name": "Alabama 2nd",
+		"winnerName": "Shomari C. Figures",
+		"sitting": true,
+		"pres24": -14.3,
+		"house26": 7.6,
+		"shift": 21.9,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Shomari C. Figures",
+				"party": "D",
+				"votes": 124822
+			},
+			{
+				"name": "Rhett Marques",
+				"party": "R",
+				"votes": 107209
+			},
+			{
+				"name": "Write-In",
+				"party": "O",
+				"votes": 339
+			}
+		],
+		"total": 232370,
+		"source": "Alabama Secretary of State, certified canvass",
+		"sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf"
+	},
+	{
+		"id": "AZ-01",
+		"state": "AZ",
+		"name": "Arizona 1st",
+		"winnerName": "Amish Shah",
+		"sitting": false,
+		"pres24": -3.1,
+		"house26": 7,
+		"shift": 10.1,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Amish Shah",
+				"party": "D",
+				"votes": 185813
+			},
+			{
+				"name": "Thomas “Jay” Feely IV",
+				"party": "R",
+				"votes": 161118
+			},
+			{
+				"name": "Monica Alponte",
+				"party": "L",
+				"votes": 7700
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 243
+			},
+			{
+				"name": "Gage Dylan Thunder",
+				"party": "O",
+				"votes": 15
+			},
+			{
+				"name": "Dev Gupta",
+				"party": "I",
+				"votes": 14
+			}
+		],
+		"total": 354903,
+		"source": "Arizona Secretary of State",
+		"sourceUrl": "https://app.enhancedvoting.com/cdn/results/Arizona/export-110326GeneralElection.json"
+	},
+	{
+		"id": "AZ-06",
+		"state": "AZ",
+		"name": "Arizona 6th",
+		"winnerName": "JoAnna Mendoza",
+		"sitting": false,
+		"pres24": -0.7,
+		"house26": 8.1,
+		"shift": 8.8,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "JoAnna Mendoza",
+				"party": "D",
+				"votes": 190058
+			},
+			{
+				"name": "Juan Ciscomani",
+				"party": "R",
+				"votes": 160972
+			},
+			{
+				"name": "Jereme Lance Peters",
+				"party": "L",
+				"votes": 4514
+			},
+			{
+				"name": "Gary Swing",
+				"party": "G",
+				"votes": 3264
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 326
+			},
+			{
+				"name": "Michael Dorland",
+				"party": "I",
+				"votes": 90
+			}
+		],
+		"total": 359224,
+		"source": "Arizona Secretary of State",
+		"sourceUrl": "https://app.enhancedvoting.com/cdn/results/Arizona/export-110326GeneralElection.json"
+	},
+	{
+		"id": "CA-22",
+		"state": "CA",
+		"name": "California 22nd",
+		"winnerName": "Randy Villegas",
+		"sitting": false,
+		"pres24": -1.9,
+		"house26": 36.4,
+		"shift": 38.3,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Randy Villegas",
+				"party": "D",
+				"votes": 103976
+			},
+			{
+				"name": "David Valadao",
+				"party": "R",
+				"votes": 48471
+			}
+		],
+		"total": 152447,
+		"source": "California Secretary of State, certified canvass",
+		"sourceUrl": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/statement-vote"
+	},
+	{
+		"id": "CO-04",
+		"state": "CO",
+		"name": "Colorado 4th",
+		"winnerName": "Eileen Laubacher",
+		"sitting": false,
+		"pres24": -18.3,
+		"house26": 0.9,
+		"shift": 19.2,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Eileen Laubacher",
+				"party": "D",
+				"votes": 187752
+			},
+			{
+				"name": "Lauren Boebert",
+				"party": "R",
+				"votes": 184226
+			},
+			{
+				"name": "Douglas Mangeris",
+				"party": "O",
+				"votes": 12742
+			},
+			{
+				"name": "Luis Galvan",
+				"party": "O",
+				"votes": 88
+			}
+		],
+		"total": 384808,
+		"source": "Colorado Secretary of State, certified canvass",
+		"sourceUrl": "https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf"
+	},
+	{
+		"id": "CO-05",
+		"state": "CO",
+		"name": "Colorado 5th",
+		"winnerName": "Jessica Killin",
+		"sitting": false,
+		"pres24": -9.1,
+		"house26": 5.1,
+		"shift": 14.2,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Jessica Killin",
+				"party": "D",
+				"votes": 157803
+			},
+			{
+				"name": "Jeff Crank",
+				"party": "R",
+				"votes": 141986
+			},
+			{
+				"name": "Mark “Marky Jr” Elworth",
+				"party": "O",
+				"votes": 6088
+			},
+			{
+				"name": "Christopher Mitchell",
+				"party": "O",
+				"votes": 5397
+			},
+			{
+				"name": "Steven Fuller",
+				"party": "O",
+				"votes": 202
+			}
+		],
+		"total": 311476,
+		"source": "Colorado Secretary of State, certified canvass",
+		"sourceUrl": "https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf"
+	},
+	{
+		"id": "CO-08",
+		"state": "CO",
+		"name": "Colorado 8th",
+		"winnerName": "Manny Rutinel",
+		"sitting": false,
+		"pres24": -1.8,
+		"house26": 14.9,
+		"shift": 16.7,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Manny Rutinel",
+				"party": "D",
+				"votes": 160955
+			},
+			{
+				"name": "Gabe Evans",
+				"party": "R",
+				"votes": 117709
+			},
+			{
+				"name": "Dave Wood",
+				"party": "O",
+				"votes": 11268
+			}
+		],
+		"total": 289932,
+		"source": "Colorado Secretary of State",
+		"sourceUrl": "https://results.enr.clarityelections.com/CO/127407/387525/reports/detailxml.zip"
+	},
+	{
+		"id": "FL-09",
+		"state": "FL",
+		"name": "Florida 9th",
+		"winnerName": "Darren Soto",
+		"sitting": true,
+		"pres24": -17.8,
+		"house26": 0.5,
+		"shift": 18.3,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Darren Soto",
+				"party": "D",
+				"votes": 143354
+			},
+			{
+				"name": "Dan Green",
+				"party": "R",
+				"votes": 141814
+			}
+		],
+		"total": 285168,
+		"source": "Florida Division of Elections, Florida Election Watch official results (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261117120603/https://floridaelectionwatch.gov/FederalOffices/USRepresentative"
+	},
+	{
+		"id": "FL-14",
+		"state": "FL",
+		"name": "Florida 14th",
+		"winnerName": "Kathy Castor",
+		"sitting": true,
+		"pres24": -10.5,
+		"house26": 5.4,
+		"shift": 15.9,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Kathy Castor",
+				"party": "D",
+				"votes": 153841
+			},
+			{
+				"name": "Mike Beltran",
+				"party": "R",
+				"votes": 137716
+			},
+			{
+				"name": "Brian Lambert",
+				"party": "L",
+				"votes": 8748
+			},
+			{
+				"name": "Keith Varian",
+				"party": "O",
+				"votes": 16
+			},
+			{
+				"name": "Salomon Hernandez Sr.",
+				"party": "O",
+				"votes": 3
+			}
+		],
+		"total": 300324,
+		"source": "Florida Division of Elections, Florida Election Watch official results (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261117120603/https://floridaelectionwatch.gov/FederalOffices/USRepresentative"
+	},
+	{
+		"id": "FL-22",
+		"state": "FL",
+		"name": "Florida 22nd",
+		"winnerName": "Pia Dandiya",
+		"sitting": false,
+		"pres24": -10.3,
+		"house26": 3.8,
+		"shift": 14.1,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Pia Dandiya",
+				"party": "D",
+				"votes": 153223
+			},
+			{
+				"name": "Casey Askar",
+				"party": "R",
+				"votes": 141948
+			}
+		],
+		"total": 295171,
+		"source": "Florida Division of Elections, Florida Election Watch official results (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261117120603/https://floridaelectionwatch.gov/FederalOffices/USRepresentative"
+	},
+	{
+		"id": "FL-25",
+		"state": "FL",
+		"name": "Florida 25th",
+		"winnerName": "Jared Moskowitz",
+		"sitting": true,
+		"pres24": -9.1,
+		"house26": 4.7,
+		"shift": 13.8,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Jared Moskowitz",
+				"party": "D",
+				"votes": 143985
+			},
+			{
+				"name": "Scott Singer",
+				"party": "R",
+				"votes": 130899
+			},
+			{
+				"name": "Peter Jassenoff",
+				"party": "L",
+				"votes": 5884
+			},
+			{
+				"name": "Michaelangelo Hamilton",
+				"party": "O",
+				"votes": 37
+			}
+		],
+		"total": 280805,
+		"source": "Florida Division of Elections, Florida Election Watch official results (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261117120603/https://floridaelectionwatch.gov/FederalOffices/USRepresentative"
+	},
+	{
+		"id": "IA-01",
+		"state": "IA",
+		"name": "Iowa 1st",
+		"winnerName": "Christina Bohannan",
+		"sitting": false,
+		"pres24": -8.5,
+		"house26": 9.6,
+		"shift": 18,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Christina Bohannan",
+				"party": "D",
+				"votes": 184011
+			},
+			{
+				"name": "Mariannette Miller-Meeks",
+				"party": "R",
+				"votes": 150720
+			},
+			{
+				"name": "Michael Bridgford",
+				"party": "O",
+				"votes": 12376
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 287
+			}
+		],
+		"total": 347394,
+		"source": "Iowa Secretary of State",
+		"sourceUrl": "https://results.enr.clarityelections.com/IA/127077/387428/reports/detailtxt.zip"
+	},
+	{
+		"id": "IA-02",
+		"state": "IA",
+		"name": "Iowa 2nd",
+		"winnerName": "Lindsay James",
+		"sitting": false,
+		"pres24": -10,
+		"house26": 4,
+		"shift": 14,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Lindsay James",
+				"party": "D",
+				"votes": 171577
+			},
+			{
+				"name": "Joe Mitchell",
+				"party": "R",
+				"votes": 157775
+			},
+			{
+				"name": "Rick Stewart",
+				"party": "L",
+				"votes": 9505
+			},
+			{
+				"name": "Dave Bushaw",
+				"party": "O",
+				"votes": 7477
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 226
+			}
+		],
+		"total": 346560,
+		"source": "Iowa Secretary of State",
+		"sourceUrl": "https://results.enr.clarityelections.com/IA/127077/387428/reports/detailtxt.zip"
+	},
+	{
+		"id": "IA-03",
+		"state": "IA",
+		"name": "Iowa 3rd",
+		"winnerName": "Sarah Trone Garriott",
+		"sitting": false,
+		"pres24": -4.4,
+		"house26": 7.3,
+		"shift": 11.7,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Sarah Trone Garriott",
+				"party": "D",
+				"votes": 189435
+			},
+			{
+				"name": "Zach Nunn",
+				"party": "R",
+				"votes": 163687
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 869
+			}
+		],
+		"total": 353991,
+		"source": "Iowa Secretary of State",
+		"sourceUrl": "https://results.enr.clarityelections.com/IA/127077/387428/reports/detailtxt.zip"
+	},
+	{
+		"id": "IN-05",
+		"state": "IN",
+		"name": "Indiana 5th",
+		"winnerName": "J.D. Ford",
+		"sitting": false,
+		"pres24": -16.8,
+		"house26": 3.3,
+		"shift": 20.1,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "J.D. Ford",
+				"party": "D",
+				"votes": 134511
+			},
+			{
+				"name": "Victoria Spartz",
+				"party": "R",
+				"votes": 125884
+			}
+		],
+		"total": 260395,
+		"source": "Indiana Election Division",
+		"sourceUrl": "https://enr.indianavoters.in.gov/site/data/OffCatC_1005_A.json"
+	},
+	{
+		"id": "KY-06",
+		"state": "KY",
+		"name": "Kentucky 6th",
+		"winnerName": "Zach Dembo",
+		"sitting": false,
+		"pres24": -15,
+		"house26": 9.4,
+		"shift": 24.4,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Zach Dembo",
+				"party": "D",
+				"votes": 138777
+			},
+			{
+				"name": "Ralph Alvarado",
+				"party": "R",
+				"votes": 114030
+			},
+			{
+				"name": "Jay J. Bowman",
+				"party": "I",
+				"votes": 6710
+			},
+			{
+				"name": "Pete Lynch",
+				"party": "O",
+				"votes": 3836
+			},
+			{
+				"name": "Robert Quigley",
+				"party": "O",
+				"votes": 209
+			}
+		],
+		"total": 263562,
+		"source": "Kentucky Secretary of State, certified canvass",
+		"sourceUrl": "https://web.archive.org/web/20261212003551/https://elect.ky.gov/results/2020-2029/Documents/2026%20General%20Certification%20of%20Vote%20Totals%20Final.pdf"
+	},
+	{
+		"id": "MI-04",
+		"state": "MI",
+		"name": "Michigan 4th",
+		"winnerName": "Sean McCann",
+		"sitting": false,
+		"pres24": -5.5,
+		"house26": 1.8,
+		"shift": 7.3,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Sean McCann",
+				"party": "D",
+				"votes": 184338
+			},
+			{
+				"name": "Bill Huizenga",
+				"party": "R",
+				"votes": 177785
+			},
+			{
+				"name": "Shafina Che Barnett",
+				"party": "G",
+				"votes": 5655
+			}
+		],
+		"total": 367778,
+		"source": "Michigan Department of State, official general election results",
+		"sourceUrl": "http://web.archive.org/web/20261220233226/https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026"
+	},
+	{
+		"id": "MI-07",
+		"state": "MI",
+		"name": "Michigan 7th",
+		"winnerName": "William Lawrence",
+		"sitting": false,
+		"pres24": -1.3,
+		"house26": 3.3,
+		"shift": 4.6,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "William Lawrence",
+				"party": "D",
+				"votes": 202800
+			},
+			{
+				"name": "Tom Barrett",
+				"party": "R",
+				"votes": 189500
+			},
+			{
+				"name": "Shane Dedrick",
+				"party": "G",
+				"votes": 4973
+			}
+		],
+		"total": 397273,
+		"source": "Michigan Department of State, official general election results",
+		"sourceUrl": "http://web.archive.org/web/20261220233226/https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026"
+	},
+	{
+		"id": "MI-08",
+		"state": "MI",
+		"name": "Michigan 8th",
+		"winnerName": "Kristen McDonald Rivet",
+		"sitting": true,
+		"pres24": -2,
+		"house26": 13.6,
+		"shift": 15.6,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Kristen McDonald Rivet",
+				"party": "D",
+				"votes": 195946
+			},
+			{
+				"name": "Tom Smith",
+				"party": "R",
+				"votes": 147908
+			},
+			{
+				"name": "Kathy Goodwin",
+				"party": "O",
+				"votes": 5172
+			},
+			{
+				"name": "C. Mia Pettus",
+				"party": "L",
+				"votes": 2857
+			},
+			{
+				"name": "Jim Casha",
+				"party": "G",
+				"votes": 1044
+			}
+		],
+		"total": 352927,
+		"source": "Michigan Department of State, official general election results",
+		"sourceUrl": "http://web.archive.org/web/20261220233226/https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026"
+	},
+	{
+		"id": "MI-10",
+		"state": "MI",
+		"name": "Michigan 10th",
+		"winnerName": "Christina Hines",
+		"sitting": false,
+		"pres24": -6.5,
+		"house26": 7.2,
+		"shift": 13.7,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Christina Hines",
+				"party": "D",
+				"votes": 188207
+			},
+			{
+				"name": "Michael Bouchard Jr.",
+				"party": "R",
+				"votes": 162380
+			},
+			{
+				"name": "Andrea L. Kirby",
+				"party": "O",
+				"votes": 3984
+			},
+			{
+				"name": "Mike Saliba",
+				"party": "L",
+				"votes": 3089
+			},
+			{
+				"name": "Kwabena Nkromo",
+				"party": "G",
+				"votes": 1175
+			}
+		],
+		"total": 358835,
+		"source": "Michigan Department of State, official general election results",
+		"sourceUrl": "http://web.archive.org/web/20261220233226/https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026"
+	},
+	{
+		"id": "MN-01",
+		"state": "MN",
+		"name": "Minnesota 1st",
+		"winnerName": "Jake Johnson",
+		"sitting": false,
+		"pres24": -12,
+		"house26": 0.1,
+		"shift": 12.1,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Jake Johnson",
+				"party": "D",
+				"votes": 163154
+			},
+			{
+				"name": "Brad Finstad",
+				"party": "R",
+				"votes": 162837
+			},
+			{
+				"name": "Write-In",
+				"party": "O",
+				"votes": 391
+			}
+		],
+		"total": 326382,
+		"source": "Minnesota Secretary of State",
+		"sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/allracesbyprecinct.txt"
+	},
+	{
+		"id": "MO-02",
+		"state": "MO",
+		"name": "Missouri 2nd",
+		"winnerName": "Fred Wellman",
+		"sitting": false,
+		"pres24": -7.9,
+		"house26": 5,
+		"shift": 12.9,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Fred Wellman",
+				"party": "D",
+				"votes": 169791
+			},
+			{
+				"name": "Ann Wagner",
+				"party": "R",
+				"votes": 153285
+			},
+			{
+				"name": "Brandon Coulter Daugherty",
+				"party": "L",
+				"votes": 8796
+			}
+		],
+		"total": 331872,
+		"source": "Missouri Secretary of State, Official Results",
+		"sourceUrl": "http://web.archive.org/web/20261220183636/https://www.sos.mo.gov/CMSImages/ElectionResultsStatistics/ActualResults-November32026.pdf"
+	},
+	{
+		"id": "MT-01",
+		"state": "MT",
+		"name": "Montana 1st",
+		"winnerName": "Sam Forstag",
+		"sitting": false,
+		"pres24": -11.6,
+		"house26": 3.8,
+		"shift": 15.4,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Sam Forstag",
+				"party": "D",
+				"votes": 135132
+			},
+			{
+				"name": "Aaron Flint",
+				"party": "R",
+				"votes": 124854
+			},
+			{
+				"name": "Nick Sheedy",
+				"party": "L",
+				"votes": 7721
+			}
+		],
+		"total": 267707,
+		"source": "Montana Secretary of State",
+		"sourceUrl": "https://electionresults.mt.gov/ResultsExport.aspx"
+	},
+	{
+		"id": "NC-01",
+		"state": "NC",
+		"name": "North Carolina 1st",
+		"winnerName": "Don Davis",
+		"sitting": true,
+		"pres24": -11.5,
+		"house26": 3.4,
+		"shift": 15,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Don Davis",
+				"party": "D",
+				"votes": 157485
+			},
+			{
+				"name": "Laurie Buckhout",
+				"party": "R",
+				"votes": 146685
+			},
+			{
+				"name": "Tom Bailey",
+				"party": "L",
+				"votes": 9944
+			}
+		],
+		"total": 314114,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NC-03",
+		"state": "NC",
+		"name": "North Carolina 3rd",
+		"winnerName": "Raymond Smith",
+		"sitting": false,
+		"pres24": -13.6,
+		"house26": 0.1,
+		"shift": 13.7,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Raymond Smith",
+				"party": "D",
+				"votes": 118434
+			},
+			{
+				"name": "Greg Murphy",
+				"party": "R",
+				"votes": 118176
+			},
+			{
+				"name": "Daniel Cavender",
+				"party": "L",
+				"votes": 3004
+			}
+		],
+		"total": 239614,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NC-05",
+		"state": "NC",
+		"name": "North Carolina 5th",
+		"winnerName": "Chuck Hubbard",
+		"sitting": false,
+		"pres24": -17.8,
+		"house26": 0.1,
+		"shift": 17.9,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Chuck Hubbard",
+				"party": "D",
+				"votes": 139769
+			},
+			{
+				"name": "Virginia Foxx",
+				"party": "R",
+				"votes": 139439
+			},
+			{
+				"name": "Robert B. Luffman",
+				"party": "L",
+				"votes": 7578
+			}
+		],
+		"total": 286786,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NC-06",
+		"state": "NC",
+		"name": "North Carolina 6th",
+		"winnerName": "Cyril Jefferson",
+		"sitting": false,
+		"pres24": -17.2,
+		"house26": 2.4,
+		"shift": 19.6,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Cyril Jefferson",
+				"party": "D",
+				"votes": 140707
+			},
+			{
+				"name": "Addison McDowell",
+				"party": "R",
+				"votes": 134103
+			}
+		],
+		"total": 274810,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NC-09",
+		"state": "NC",
+		"name": "North Carolina 9th",
+		"winnerName": "Richard N. Ojeda II",
+		"sitting": false,
+		"pres24": -15.8,
+		"house26": 2.3,
+		"shift": 18.1,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Richard N. Ojeda II",
+				"party": "D",
+				"votes": 139457
+			},
+			{
+				"name": "Richard Hudson",
+				"party": "R",
+				"votes": 133199
+			}
+		],
+		"total": 272656,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NC-11",
+		"state": "NC",
+		"name": "North Carolina 11th",
+		"winnerName": "Jamie Ager",
+		"sitting": false,
+		"pres24": -9.5,
+		"house26": 15.8,
+		"shift": 25.3,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Jamie Ager",
+				"party": "D",
+				"votes": 196252
+			},
+			{
+				"name": "Jennifer Capps Balkcom",
+				"party": "R",
+				"votes": 141886
+			},
+			{
+				"name": "Travis Groo",
+				"party": "L",
+				"votes": 5369
+			}
+		],
+		"total": 343507,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NC-13",
+		"state": "NC",
+		"name": "North Carolina 13th",
+		"winnerName": "Paul Barringer",
+		"sitting": false,
+		"pres24": -16.5,
+		"house26": 2.5,
+		"shift": 19,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Paul Barringer",
+				"party": "D",
+				"votes": 160860
+			},
+			{
+				"name": "Brad Knott",
+				"party": "R",
+				"votes": 152865
+			},
+			{
+				"name": "Steven Swinton",
+				"party": "L",
+				"votes": 4511
+			}
+		],
+		"total": 318236,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NC-14",
+		"state": "NC",
+		"name": "North Carolina 14th",
+		"winnerName": "LaKesha Womack",
+		"sitting": false,
+		"pres24": -15.1,
+		"house26": 2.3,
+		"shift": 17.3,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "LaKesha Womack",
+				"party": "D",
+				"votes": 147920
+			},
+			{
+				"name": "Tim Moore",
+				"party": "R",
+				"votes": 141353
+			}
+		],
+		"total": 289273,
+		"source": "North Carolina State Board of Elections",
+		"sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip"
+	},
+	{
+		"id": "NJ-02",
+		"state": "NJ",
+		"name": "New Jersey 2nd",
+		"winnerName": "Zack Mullock",
+		"sitting": false,
+		"pres24": -12.6,
+		"house26": 3.3,
+		"shift": 15.9,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Zack Mullock",
+				"party": "D",
+				"votes": 141141
+			},
+			{
+				"name": "Jeff Van Drew",
+				"party": "R",
+				"votes": 132030
+			},
+			{
+				"name": "Ramon Mora Jr.",
+				"party": "I",
+				"votes": 2916
+			}
+		],
+		"total": 276087,
+		"source": "New Jersey Secretary of State, certified canvass",
+		"sourceUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house.pdf"
+	},
+	{
+		"id": "NJ-07",
+		"state": "NJ",
+		"name": "New Jersey 7th",
+		"winnerName": "Rebecca Bennett",
+		"sitting": false,
+		"pres24": -1.2,
+		"house26": 16.7,
+		"shift": 17.9,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Rebecca Bennett",
+				"party": "D",
+				"votes": 194292
+			},
+			{
+				"name": "Thomas Kean Jr.",
+				"party": "R",
+				"votes": 137903
+			},
+			{
+				"name": "Seamus Patrick O'Toole",
+				"party": "I",
+				"votes": 5269
+			}
+		],
+		"total": 337464,
+		"source": "New Jersey Secretary of State, certified canvass",
+		"sourceUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house.pdf"
+	},
+	{
+		"id": "NJ-09",
+		"state": "NJ",
+		"name": "New Jersey 9th",
+		"winnerName": "Nellie Pou",
+		"sitting": true,
+		"pres24": -1.1,
+		"house26": 35.6,
+		"shift": 36.7,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Nellie Pou",
+				"party": "D",
+				"votes": 127426
+			},
+			{
+				"name": "Rosie Pino",
+				"party": "R",
+				"votes": 59820
+			},
+			{
+				"name": "Terrisa Bukovinac",
+				"party": "I",
+				"votes": 2809
+			}
+		],
+		"total": 190055,
+		"source": "New Jersey Secretary of State, certified canvass",
+		"sourceUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house.pdf"
+	},
+	{
+		"id": "NM-02",
+		"state": "NM",
+		"name": "New Mexico 2nd",
+		"winnerName": "Gabe Vasquez",
+		"sitting": true,
+		"pres24": -1.8,
+		"house26": 17.5,
+		"shift": 19.3,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Gabe Vasquez",
+				"party": "D",
+				"votes": 123757
+			},
+			{
+				"name": "Greg Cunningham",
+				"party": "R",
+				"votes": 86875
+			}
+		],
+		"total": 210632,
+		"source": "New Mexico Secretary of State, Official Results",
+		"sourceUrl": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=FED&map=CTY"
+	},
+	{
+		"id": "NV-02",
+		"state": "NV",
+		"name": "Nevada 2nd",
+		"winnerName": "Teresa Benitez-Thompson",
+		"sitting": false,
+		"pres24": -13.9,
+		"house26": 6.3,
+		"shift": 20.2,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Teresa Benitez-Thompson",
+				"party": "D",
+				"votes": 163773
+			},
+			{
+				"name": "Dave Flippo",
+				"party": "R",
+				"votes": 143336
+			},
+			{
+				"name": "Lynn Chapman",
+				"party": "O",
+				"votes": 17757
+			}
+		],
+		"total": 324866,
+		"source": "Nevada Secretary of State, official abstract canvassed by the Supreme Court",
+		"sourceUrl": "http://web.archive.org/web/20261220025640/https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000"
+	},
+	{
+		"id": "NV-03",
+		"state": "NV",
+		"name": "Nevada 3rd",
+		"winnerName": "Susie Lee",
+		"sitting": true,
+		"pres24": -0.7,
+		"house26": 21.6,
+		"shift": 22.3,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Susie Lee",
+				"party": "D",
+				"votes": 162520
+			},
+			{
+				"name": "Martin O'Donnell",
+				"party": "R",
+				"votes": 103629
+			},
+			{
+				"name": "Jon Kamerath",
+				"party": "O",
+				"votes": 6390
+			}
+		],
+		"total": 272539,
+		"source": "Nevada Secretary of State, official abstract canvassed by the Supreme Court",
+		"sourceUrl": "http://web.archive.org/web/20261220025640/https://www.nvsos.gov/home/showpublisheddocument/22548/639317976743400000"
+	},
+	{
+		"id": "NY-03",
+		"state": "NY",
+		"name": "New York 3rd",
+		"winnerName": "Tom Suozzi",
+		"sitting": true,
+		"pres24": -4.3,
+		"house26": 10.5,
+		"shift": 14.8,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Tom Suozzi",
+				"party": "D",
+				"votes": 153868
+			},
+			{
+				"name": "Mike LiPetri",
+				"party": "R",
+				"votes": 124539
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 749
+			}
+		],
+		"total": 279156,
+		"source": "New York State Board of Elections",
+		"sourceUrl": "https://web.archive.org/web/20261211005056id_/https://elections.ny.gov/system/files/documents/2026/12/2026%20GE%20Accessible%20Results%20CERTIFIED%2012092026.xlsx"
+	},
+	{
+		"id": "OH-01",
+		"state": "OH",
+		"name": "Ohio 1st",
+		"winnerName": "Greg Landsman",
+		"sitting": true,
+		"pres24": -2.6,
+		"house26": 12.1,
+		"shift": 14.7,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Greg Landsman",
+				"party": "D",
+				"votes": 181306
+			},
+			{
+				"name": "Eric Conroy",
+				"party": "R",
+				"votes": 141155
+			},
+			{
+				"name": "Nathan Weise",
+				"party": "L",
+				"votes": 8925
+			}
+		],
+		"total": 331386,
+		"source": "Ohio Secretary of State, Amended Canvass of Votes (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261218231639/https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf"
+	},
+	{
+		"id": "OH-07",
+		"state": "OH",
+		"name": "Ohio 7th",
+		"winnerName": "Brian Poindexter",
+		"sitting": false,
+		"pres24": -11.1,
+		"house26": 10,
+		"shift": 21,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Brian Poindexter",
+				"party": "D",
+				"votes": 183279
+			},
+			{
+				"name": "Max Miller",
+				"party": "R",
+				"votes": 149965
+			},
+			{
+				"name": "Andrey Joseph Martinichin",
+				"party": "O",
+				"votes": 246
+			},
+			{
+				"name": "Thahbia Asad",
+				"party": "O",
+				"votes": 6
+			}
+		],
+		"total": 333496,
+		"source": "Ohio Secretary of State, Amended Canvass of Votes (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261218231639/https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf"
+	},
+	{
+		"id": "OH-09",
+		"state": "OH",
+		"name": "Ohio 9th",
+		"winnerName": "Marcy Kaptur",
+		"sitting": true,
+		"pres24": -10.6,
+		"house26": 6.5,
+		"shift": 17.1,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Marcy Kaptur",
+				"party": "D",
+				"votes": 163253
+			},
+			{
+				"name": "Derek Merrin",
+				"party": "R",
+				"votes": 143238
+			},
+			{
+				"name": "Kathy McKinstry",
+				"party": "O",
+				"votes": 177
+			}
+		],
+		"total": 306668,
+		"source": "Ohio Secretary of State, Amended Canvass of Votes (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261218231639/https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf"
+	},
+	{
+		"id": "OH-10",
+		"state": "OH",
+		"name": "Ohio 10th",
+		"winnerName": "Kristina Knickerbocker",
+		"sitting": false,
+		"pres24": -7.8,
+		"house26": 2.2,
+		"shift": 10,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Kristina Knickerbocker",
+				"party": "D",
+				"votes": 153660
+			},
+			{
+				"name": "Mike Turner",
+				"party": "R",
+				"votes": 146906
+			},
+			{
+				"name": "Thomas F. McMasters",
+				"party": "L",
+				"votes": 9147
+			}
+		],
+		"total": 309713,
+		"source": "Ohio Secretary of State, Amended Canvass of Votes (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261218231639/https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf"
+	},
+	{
+		"id": "OH-15",
+		"state": "OH",
+		"name": "Ohio 15th",
+		"winnerName": "Don Leonard",
+		"sitting": false,
+		"pres24": -10,
+		"house26": 7.3,
+		"shift": 17.3,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Don Leonard",
+				"party": "D",
+				"votes": 153303
+			},
+			{
+				"name": "Mike Carey",
+				"party": "R",
+				"votes": 131908
+			},
+			{
+				"name": "Brennan Barrington",
+				"party": "L",
+				"votes": 8382
+			},
+			{
+				"name": "Samuel Ronan",
+				"party": "O",
+				"votes": 96
+			},
+			{
+				"name": "Gary Josephson",
+				"party": "O",
+				"votes": 5
+			}
+		],
+		"total": 293694,
+		"source": "Ohio Secretary of State, Amended Canvass of Votes (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261218231639/https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf"
+	},
+	{
+		"id": "PA-07",
+		"state": "PA",
+		"name": "Pennsylvania 7th",
+		"winnerName": "Bob Brooks",
+		"sitting": false,
+		"pres24": -3.2,
+		"house26": 12.6,
+		"shift": 15.8,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Bob Brooks",
+				"party": "D",
+				"votes": 166667
+			},
+			{
+				"name": "Ryan Mackenzie",
+				"party": "R",
+				"votes": 129432
+			}
+		],
+		"total": 296099,
+		"source": "Pennsylvania Department of State, 2026 General Election returns (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261208205052/https://www.electionreturns.pa.gov/api/ElectionReturn/GetOfficeData?officeId=11&methodName=GetOfficeDetails&electionid=117&electiontype=G&isactive=1"
+	},
+	{
+		"id": "PA-08",
+		"state": "PA",
+		"name": "Pennsylvania 8th",
+		"winnerName": "Paige Cognetti",
+		"sitting": false,
+		"pres24": -8.5,
+		"house26": 9,
+		"shift": 17.5,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Paige Cognetti",
+				"party": "D",
+				"votes": 154060
+			},
+			{
+				"name": "Rob Bresnahan",
+				"party": "R",
+				"votes": 128739
+			}
+		],
+		"total": 282799,
+		"source": "Pennsylvania Department of State, 2026 General Election returns (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261208205052/https://www.electionreturns.pa.gov/api/ElectionReturn/GetOfficeData?officeId=11&methodName=GetOfficeDetails&electionid=117&electiontype=G&isactive=1"
+	},
+	{
+		"id": "PA-10",
+		"state": "PA",
+		"name": "Pennsylvania 10th",
+		"winnerName": "Janelle Stelson",
+		"sitting": false,
+		"pres24": -5.2,
+		"house26": 10.4,
+		"shift": 15.6,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Janelle Stelson",
+				"party": "D",
+				"votes": 175175
+			},
+			{
+				"name": "Scott Perry",
+				"party": "R",
+				"votes": 142253
+			}
+		],
+		"total": 317428,
+		"source": "Pennsylvania Department of State, 2026 General Election returns (web.archive.org copy)",
+		"sourceUrl": "https://web.archive.org/web/20261208205052/https://www.electionreturns.pa.gov/api/ElectionReturn/GetOfficeData?officeId=11&methodName=GetOfficeDetails&electionid=117&electiontype=G&isactive=1"
+	},
+	{
+		"id": "SC-01",
+		"state": "SC",
+		"name": "South Carolina 1st",
+		"winnerName": "Nancy Lacore",
+		"sitting": false,
+		"pres24": -13,
+		"house26": 1,
+		"shift": 14,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Nancy Lacore",
+				"party": "D",
+				"votes": 162103
+			},
+			{
+				"name": "Jenny Costa Honeycutt",
+				"party": "R",
+				"votes": 158751
+			},
+			{
+				"name": "Bill Reeside",
+				"party": "L",
+				"votes": 5351
+			},
+			{
+				"name": "Write-In",
+				"party": "I",
+				"votes": 218
+			}
+		],
+		"total": 326423,
+		"source": "South Carolina Election Commission",
+		"sourceUrl": "https://results.enr.clarityelections.com/SC/127300/386661/reports/detailxml.zip"
+	},
+	{
+		"id": "TN-04",
+		"state": "TN",
+		"name": "Tennessee 4th",
+		"winnerName": "Victoria Broderick",
+		"sitting": false,
+		"pres24": -23.9,
+		"house26": 0.2,
+		"shift": 24.1,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Victoria Broderick",
+				"party": "D",
+				"votes": 95722
+			},
+			{
+				"name": "Scott DesJarlais",
+				"party": "R",
+				"votes": 95363
+			},
+			{
+				"name": "Jacob Kristopher Anders",
+				"party": "I",
+				"votes": 2836
+			},
+			{
+				"name": "Clay Faircloth",
+				"party": "I",
+				"votes": 1855
+			},
+			{
+				"name": "Ralph Bristol",
+				"party": "O",
+				"votes": 14
+			}
+		],
+		"total": 195790,
+		"source": "Tennessee Secretary of State, Results by Office",
+		"sourceUrl": "http://web.archive.org/web/20261214172520/https://sos-prod.tnsosgovfiles.com/s3fs-public/document/20261103ResultsbyOffice.pdf"
+	},
+	{
+		"id": "TX-09",
+		"state": "TX",
+		"name": "Texas 9th",
+		"winnerName": "Leticia Gutierrez",
+		"sitting": false,
+		"pres24": -19.8,
+		"house26": 15.1,
+		"shift": 34.9,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Leticia Gutierrez",
+				"party": "D",
+				"votes": 98283
+			},
+			{
+				"name": "Alex Mealer",
+				"party": "R",
+				"votes": 72489
+			}
+		],
+		"total": 170772,
+		"source": "Texas, governor's statement of canvass",
+		"sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
+	},
+	{
+		"id": "TX-15",
+		"state": "TX",
+		"name": "Texas 15th",
+		"winnerName": "Bobby Pulido",
+		"sitting": false,
+		"pres24": -17.9,
+		"house26": 24.7,
+		"shift": 42.5,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Bobby Pulido",
+				"party": "D",
+				"votes": 126505
+			},
+			{
+				"name": "Monica De La Cruz",
+				"party": "R",
+				"votes": 76469
+			}
+		],
+		"total": 202974,
+		"source": "Texas, governor's statement of canvass",
+		"sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
+	},
+	{
+		"id": "TX-23",
+		"state": "TX",
+		"name": "Texas 23rd",
+		"winnerName": "Katy Padilla Stout",
+		"sitting": false,
+		"pres24": -14.8,
+		"house26": 8.3,
+		"shift": 23.1,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Katy Padilla Stout",
+				"party": "D",
+				"votes": 143381
+			},
+			{
+				"name": "Brandon Herrera",
+				"party": "R",
+				"votes": 120691
+			},
+			{
+				"name": "Ben Mendoza",
+				"party": "I",
+				"votes": 10671
+			}
+		],
+		"total": 274743,
+		"source": "Texas, governor's statement of canvass",
+		"sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
+	},
+	{
+		"id": "TX-28",
+		"state": "TX",
+		"name": "Texas 28th",
+		"winnerName": "Henry Cuellar",
+		"sitting": true,
+		"pres24": -10.4,
+		"house26": 36.1,
+		"shift": 46.5,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Henry Cuellar",
+				"party": "D",
+				"votes": 113630
+			},
+			{
+				"name": "Tano E. Tijerina",
+				"party": "R",
+				"votes": 51197
+			},
+			{
+				"name": "Marlón Durán",
+				"party": "O",
+				"votes": 7962
+			}
+		],
+		"total": 172789,
+		"source": "Texas, governor's statement of canvass",
+		"sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
+	},
+	{
+		"id": "TX-34",
+		"state": "TX",
+		"name": "Texas 34th",
+		"winnerName": "Vicente Gonzalez",
+		"sitting": true,
+		"pres24": -10.1,
+		"house26": 15.9,
+		"shift": 26,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Vicente Gonzalez",
+				"party": "D",
+				"votes": 113043
+			},
+			{
+				"name": "Eric Flores",
+				"party": "R",
+				"votes": 80813
+			},
+			{
+				"name": "Eddie Espinoza",
+				"party": "O",
+				"votes": 4750
+			},
+			{
+				"name": "Chris Royal",
+				"party": "L",
+				"votes": 4675
+			}
+		],
+		"total": 203281,
+		"source": "Texas, governor's statement of canvass",
+		"sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
+	},
+	{
+		"id": "TX-35",
+		"state": "TX",
+		"name": "Texas 35th",
+		"winnerName": "Johnny C. Garcia",
+		"sitting": false,
+		"pres24": -10.5,
+		"house26": 11,
+		"shift": 21.4,
+		"redrawn": true,
+		"candidates": [
+			{
+				"name": "Johnny C. Garcia",
+				"party": "D",
+				"votes": 141356
+			},
+			{
+				"name": "Carlos De La Cruz",
+				"party": "R",
+				"votes": 113381
+			}
+		],
+		"total": 254737,
+		"source": "Texas, governor's statement of canvass",
+		"sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
+	},
+	{
+		"id": "VA-01",
+		"state": "VA",
+		"name": "Virginia 1st",
+		"winnerName": "Shannon L. Taylor",
+		"sitting": false,
+		"pres24": -4.9,
+		"house26": 2.9,
+		"shift": 7.9,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Shannon L. Taylor",
+				"party": "D",
+				"votes": 212154
+			},
+			{
+				"name": "Robert J. “Rob” Wittman",
+				"party": "R",
+				"votes": 200047
+			},
+			{
+				"name": "Write-In",
+				"party": "O",
+				"votes": 1021
+			}
+		],
+		"total": 413222,
+		"source": "Virginia Department of Elections",
+		"sourceUrl": "https://enr.elections.virginia.gov/results/public/api/elections/Virginia/2026-November-General/data/ballot-item/01000000-f030-c43d-abd6-08df1fee5328"
+	},
+	{
+		"id": "VA-02",
+		"state": "VA",
+		"name": "Virginia 2nd",
+		"winnerName": "Elaine G. Luria",
+		"sitting": false,
+		"pres24": -0.2,
+		"house26": 9,
+		"shift": 9.2,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Elaine G. Luria",
+				"party": "D",
+				"votes": 182933
+			},
+			{
+				"name": "Jen A. Kiggans",
+				"party": "R",
+				"votes": 152130
+			},
+			{
+				"name": "J. Matt Baker",
+				"party": "I",
+				"votes": 4913
+			},
+			{
+				"name": "Geral D. “Bishop” Staten",
+				"party": "I",
+				"votes": 3137
+			},
+			{
+				"name": "Write-In",
+				"party": "O",
+				"votes": 415
+			}
+		],
+		"total": 343528,
+		"source": "Virginia Department of Elections",
+		"sourceUrl": "https://enr.elections.virginia.gov/results/public/api/elections/Virginia/2026-November-General/data/ballot-item/01000000-f030-c43d-fd71-08df1fee52e7"
+	},
+	{
+		"id": "WA-03",
+		"state": "WA",
+		"name": "Washington 3rd",
+		"winnerName": "Marie Gluesenkamp Perez",
+		"sitting": true,
+		"pres24": -3.3,
+		"house26": 8.3,
+		"shift": 11.6,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Marie Gluesenkamp Perez",
+				"party": "D",
+				"votes": 190680
+			},
+			{
+				"name": "John Braun",
+				"party": "R",
+				"votes": 161207
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 3311
+			}
+		],
+		"total": 355198,
+		"source": "Washington Secretary of State",
+		"sourceUrl": "https://results.votewa.gov/cdn/results/washington/export-20261103.json"
+	},
+	{
+		"id": "WI-01",
+		"state": "WI",
+		"name": "Wisconsin 1st",
+		"winnerName": "Mitchell Berman",
+		"sitting": false,
+		"pres24": -4.5,
+		"house26": 3.9,
+		"shift": 8.4,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Mitchell Berman",
+				"party": "D",
+				"votes": 158860
+			},
+			{
+				"name": "Bryan Steil",
+				"party": "R",
+				"votes": 146897
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 362
+			},
+			{
+				"name": "Connor Walleck",
+				"party": "O",
+				"votes": 6
+			},
+			{
+				"name": "Jordan Curtis",
+				"party": "O",
+				"votes": 1
+			}
+		],
+		"total": 306126,
+		"source": "Wisconsin Elections Commission, canvass ward by ward report",
+		"sourceUrl": "https://elections.wi.gov/sites/default/files/documents/November%203%202026%20General%20Election%20Ward%20by%20Ward%20Report.xlsx"
+	},
+	{
+		"id": "WI-03",
+		"state": "WI",
+		"name": "Wisconsin 3rd",
+		"winnerName": "Rebecca Cooke",
+		"sitting": false,
+		"pres24": -7.4,
+		"house26": 6.6,
+		"shift": 14,
+		"redrawn": false,
+		"candidates": [
+			{
+				"name": "Rebecca Cooke",
+				"party": "D",
+				"votes": 173080
+			},
+			{
+				"name": "Derrick Van Orden",
+				"party": "R",
+				"votes": 151211
+			},
+			{
+				"name": "Alexander Valiensi Kent",
+				"party": "I",
+				"votes": 4047
+			},
+			{
+				"name": "Rustin Provance",
+				"party": "I",
+				"votes": 1801
+			},
+			{
+				"name": "Write-in",
+				"party": "O",
+				"votes": 227
+			}
+		],
+		"total": 330366,
+		"source": "Wisconsin Elections Commission, canvass ward by ward report",
+		"sourceUrl": "https://elections.wi.gov/sites/default/files/documents/November%203%202026%20General%20Election%20Ward%20by%20Ward%20Report.xlsx"
+	}
+]

@@ -1,0 +1,11 @@
+{
+	// Plain files, no code on the server.
+	"name": "25-states",
+	"compatibility_date": "2026-12-17",
+	"workers_dev": true,
+	"preview_urls": false,
+	"assets": {
+		"directory": "./build",
+		"not_found_handling": "404-page"
+	}
+}

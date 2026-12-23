@@ -1,0 +1,36 @@
+{
+	"name": "25-states",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"dev:ask": "op run --env-file=.env -- vite dev",
+		"ask:score": "op run --env-file=.env -- node scripts/score-phrases.ts",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"portraits": "uv run --quiet scripts/build-portraits.py",
+		"stickers": "bash scripts/build-stickers.sh",
+		"stickers:pack": "npm run stickers && node scripts/pack-stickers.ts && npm run stickers",
+		"deploy": "npm run build && npx wrangler deploy"
+	},
+	"devDependencies": {
+		"@fontsource-variable/geist": "^5.3.1",
+		"@fontsource/archivo": "^5.3.1",
+		"@fontsource/archivo-narrow": "^5.3.1",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/node": "^24.19.5",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8"
+	}
+}
