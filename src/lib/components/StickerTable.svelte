@@ -13,6 +13,7 @@
 		over,
 		closer,
 		onground,
+		alone = false,
 		loose = $bindable(),
 		unit = $bindable()
 	}: {
@@ -28,6 +29,8 @@
 		closer: boolean;
 		/** A tap beside the stickers, on a compact page */
 		onground: () => void;
+		/** Only the table, as a picture to play with inside another page. A finger moving up or down scrolls that page. */
+		alone?: boolean;
 		/** Someone has moved a sticker */
 		loose: boolean;
 		/** CSS pixels per sheet unit, at the scale the stickers are drawn */
@@ -45,6 +48,9 @@
 	const CLOSEST = 2.2;
 	/** The least height in pixels at which a district's line on a sticker is worth showing on a compact page */
 	const LEGIBLE = 8.5;
+
+	/** Fit the table to its own shape, whatever the window */
+	const fitted = () => alone || isCompact();
 
 	let frame: HTMLDivElement;
 	let svg: SVGSVGElement;
@@ -175,7 +181,7 @@
 			zoom = Math.min(whole * CLOSEST, (clear.w * 0.94) / (e.x1 - e.x0), (clear.h * 0.86) / (e.y1 - e.y0));
 		}
 		unit = zoom * scale;
-		const legible = isCompact() ? LEGIBLE / unit : 0;
+		const legible = fitted() ? (alone && !isCompact() ? 7 : LEGIBLE) / unit : 0;
 		const all = eye < 0;
 		far = (i) => (all ? least : print[i]) < legible;
 		if (jump || still) glide(Infinity);
@@ -213,7 +219,7 @@
 
 	function arrange(jump: boolean) {
 		const { width, height } = frame.getBoundingClientRect();
-		const compact = isCompact();
+		const compact = fitted();
 		// A compact table has the area of the printed sheet, in its own shape.
 		const k = compact ? Math.sqrt((SHEET.w * SHEET.h) / (width * height)) : Math.max(SHEET.w / width, SHEET.h / height);
 		world = { w: width * k, h: height * k };
@@ -257,7 +263,7 @@
 			const now = frame.getBoundingClientRect();
 			if (now.width === width && now.height === height) return;
 			// A browser's bars come and go. That is no reason to undo what the reader has arranged.
-			const keep = isCompact() && now.width === width && table!.loose;
+			const keep = fitted() && now.width === width && table!.loose;
 			({ width, height } = now);
 			if (keep) {
 				reframe(true);
@@ -354,6 +360,8 @@
 		if (!table || press?.id !== e.pointerId) return;
 		if (press.dragging) table.drag(...at(e));
 		else if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > (e.pointerType === 'touch' ? TOUCH_CLICK : CLICK)) {
+			// The page around the table has a finger that sets off up or down.
+			if (alone && e.pointerType === 'touch' && Math.abs(e.clientY - press.y) > Math.abs(e.clientX - press.x)) return;
 			press.dragging = true;
 			table.grab(press.i, ...at(e));
 			loose = true;
@@ -406,7 +414,8 @@
 	<svg
 		bind:this={svg}
 		viewBox="0 0 {SHEET.w} {SHEET.h}"
-		role="group"
+		class={{ alone }}
+		role={alone ? 'img' : 'group'}
 		tabindex="-1"
 		aria-label="Stickers, one for each state"
 		onpointerdown={ground}
@@ -424,13 +433,10 @@
 				bind:this={nodes[i]}
 				class={[i < n ? 'pick' : 'rest', { gone: !held[i], live: table, far: far(i % n), pale: i < n && !hits[i] }]}
 				transform={place(s.sheet[0], s.sheet[1], s.tilt, i < n ? SHEET.scale : 0)}
-				role="button"
-				tabindex={held[i] ? 0 : -1}
 				aria-hidden={!held[i]}
-				aria-pressed={selected === s.state}
-				aria-label={name(i)}
+				{...alone ? {} : { role: 'button', tabindex: held[i] ? 0 : -1, 'aria-pressed': selected === s.state, 'aria-label': name(i) }}
 				onpointerdown={(e) => down(e, i)}
-				onclick={(e) => e.detail === 0 && choose(i, true)}
+				onclick={(e) => !alone && e.detail === 0 && choose(i, true)}
 				onkeydown={(e) => key(e, i)}
 				onfocus={() => follow(i)}
 			>
@@ -464,6 +470,18 @@
 		touch-action: none;
 		user-select: none;
 		-webkit-user-select: none;
+	}
+
+	/* Nothing in it is reached with a key, so a thrown sticker needs no ring. */
+	svg.alone,
+	svg.alone g {
+		outline: none;
+	}
+
+	svg.alone {
+		touch-action: pan-y pinch-zoom;
+		-webkit-tap-highlight-color: transparent;
+		-webkit-touch-callout: none;
 	}
 
 	g[role='button'] {
@@ -513,7 +531,7 @@
 
 	@media (max-width: 899px), (max-height: 500px) and (pointer: coarse) {
 		/* One finger moves a sticker, and two still zoom the page. */
-		svg {
+		svg:not(.alone) {
 			touch-action: pinch-zoom;
 			-webkit-tap-highlight-color: transparent;
 			-webkit-touch-callout: none;
