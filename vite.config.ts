@@ -31,7 +31,23 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			adapter: adapter()
+			adapter: adapter(),
+
+			// Only the page's own files may load or run. The headers that a <meta> cannot set are in static/_headers.
+			csp: {
+				mode: 'hash',
+				directives: {
+					'default-src': ['none'],
+					'script-src': ['self', 'wasm-unsafe-eval'],
+					'style-src': ['self', 'unsafe-inline'],
+					'img-src': ['self', 'data:', 'blob:'],
+					'font-src': ['self', 'data:'],
+					'connect-src': ['self', 'data:'],
+					'base-uri': ['none'],
+					'form-action': ['self'],
+					'object-src': ['none']
+				}
+			}
 		})
 	]
 });

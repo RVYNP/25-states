@@ -60,4 +60,4 @@ After changing a figure, run `npm run stickers`, and `npm run portraits` if a wi
 
 ## Publish
 
-`build/` is plain files, and any static host can serve it. `npm run deploy` sends it to Cloudflare, under the name in `wrangler.jsonc`, after `npx wrangler login`. The page asks search engines not to list it; to change that, remove `noindex` from `src/routes/stickers/+page.svelte` and `static/_headers`.
+`build/` is plain files, and any static host can serve it. `npm run deploy` sends it to Cloudflare, under the name in `wrangler.jsonc`, after `npx wrangler login`. The page may load only its own files (`csp` in `vite.config.ts`), and only the sites named in `static/_headers` may put it in a frame. The page asks search engines not to list it; to change that, remove `noindex` from `src/routes/stickers/+page.svelte` and `static/_headers`.

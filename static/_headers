@@ -2,5 +2,9 @@
   X-Content-Type-Options: nosniff
   X-Robots-Tag: noindex
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self' https://rpayton.xyz https://www.rpayton.xyz https://rpayton.pages.dev; base-uri 'none'; object-src 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /_app/immutable/*
   Cache-Control: public, max-age=31536000, immutable
