@@ -86,6 +86,7 @@ server/ask.ts          the typed filters
 - **Results:** [Call the Map](https://www.callthemap.com/results/data) (CC BY 4.0), [civicAPI](https://civicapi.org) and state election offices.
 - **2024 margins by district:** [The Downballot](https://the-db.co/presbycd).
 - **Boundaries:** US Census Bureau.
+- **Physics:** written in [Blood](https://github.com/anomalyco/blood), an open source language by Anomaly.
 - **Typefaces:** Archivo, Archivo Narrow and Geist, under the SIL Open Font License.
 - **Photos:** credited on each state's card, with the full list in [`data/portraits/credits.csv`](data/portraits/credits.csv). Three dithered portraits keep the share-alike licence of their photos: AZ-01 (CC BY-SA 3.0), MN-01 and NC-09 (CC BY-SA 4.0).
 
@@ -99,3 +100,4 @@ The code is under the [MIT licence](LICENSE). These are not part of it:
 - **Portraits:** each keeps the terms of its photo, listed in [`data/portraits/credits.csv`](data/portraits/credits.csv).
 - **Election data:** the terms of the sources above.
 - **Typefaces** in `art/fonts/`: the [SIL Open Font License](art/fonts/OFL.txt).
+- **Parts of Blood and musl** in the compiled `src/lib/data/stickers.wasm`: their own MIT licences, in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
