@@ -90,3 +90,12 @@ server/ask.ts          the typed filters
 - **Photos:** credited on each state's card, with the full list in [`data/portraits/credits.csv`](data/portraits/credits.csv). Three dithered portraits keep the share-alike licence of their photos: AZ-01 (CC BY-SA 3.0), MN-01 and NC-09 (CC BY-SA 4.0).
 
 The two margins compare different contests: different candidates ran, and different people voted.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). These are not part of it:
+
+- **Sticker artwork** (`art/states/`, `art/sheet.svg` and the drawings in `src/lib/data/stickers.json`): all rights reserved.
+- **Portraits:** each keeps the terms of its photo, listed in [`data/portraits/credits.csv`](data/portraits/credits.csv).
+- **Election data:** the terms of the sources above.
+- **Typefaces** in `art/fonts/`: the [SIL Open Font License](art/fonts/OFL.txt).
